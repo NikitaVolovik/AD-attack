@@ -11,7 +11,7 @@ Hashes in the screenshots are blurred.
 1. Recon: scan the DC and list the valid users.
 2. Initial Access: AS-REP roast one account, spray a reused password.
 3. Kerberoasting: pull the service tickets and crack them.
-4. Access: remote shell on the DC with evil-winrm.
+4. Remote shell: get a shell on the DC with evil-winrm.
 5. Domain takeover: a normal user's DCSync rights dump every hash, then log in as Administrator.
 
 ## 1. Recon
@@ -26,6 +26,8 @@ nmap -Pn -sV -p 53,88,135,139,389,445,464,636,3268,3389 192.168.56.10
 > **Why:** The open AD ports (Kerberos 88, LDAP 389, SMB 445) confirm it is a domain controller. Port 88 is the giveaway, because only a DC hands out Kerberos tickets, so I know the box is worth attacking.
 
 ![nmap](screenshots/phase1/01-nmap.png)
+
+`users.txt` below is just a plain list of likely usernames, one per line.
 
 ```
 kerbrute userenum -d lab.local --dc 192.168.56.10 users.txt
