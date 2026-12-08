@@ -1,0 +1,19 @@
+# Lab build: kept locally so I can rebuild, never published
+Vagrantfile
+scripts/
+AD-Lab-Tutorial.pdf
+evidence/
+
+# Vagrant runtime state
+.vagrant/
+
+# Box images and large artifacts
+*.box
+
+# Local logs / scratch
+*.log
+/tmp/
+
+# OS cruft
+.DS_Store
+Thumbs.db
